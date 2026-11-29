@@ -1,0 +1,655 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sua avaliação física chegou 💪</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&display=swap">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    min-height: 100vh; display: flex; align-items: center; justify-content: center;
+    padding: 20px; overflow-x: hidden;
+    background: linear-gradient(-45deg, #ff8fa8, #ffc6d6, #d7b8ff, #ffa8c0);
+    background-size: 400% 400%; animation: fundo 14s ease infinite;
+    font-family: "Segoe UI", sans-serif; color: #4a1942;
+  }
+  @keyframes fundo { 0%, 100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+  .card {
+    position: relative; z-index: 1; background: rgba(255, 255, 255, .93); border: 2px solid #fff;
+    border-radius: 32px; padding: 34px 24px; width: 100%; max-width: 440px; text-align: center;
+    box-shadow: 0 20px 50px rgba(74, 25, 66, .22);
+  }
+  section { animation: entrar .6s ease both; }
+  @keyframes entrar { from { opacity: 0; transform: translateY(20px) scale(.96); } }
+  .emoji { font-size: 66px; line-height: 1.1; }
+  .pulo { display: inline-block; animation: pulo 2.4s ease-in-out infinite; }
+  @keyframes pulo { 0%, 60%, 100% { transform: none; } 70% { transform: translateY(-8px) rotate(-5deg); } 80% { transform: none; } }
+
+  /* O galã: carinha safada com uma rosa no canto da boca */
+  .gala { position: relative; display: inline-block; font-size: 70px; line-height: 1.1; animation: galanteio 3.4s ease-in-out infinite; }
+  .gala .rosa { position: absolute; font-size: 29px; right: -14px; bottom: 6px; transform: rotate(-40deg); }
+  @keyframes galanteio {
+    0%, 62%, 100% { transform: none; }
+    68%, 80% { transform: translateY(-7px) rotate(-7deg); }
+    74%, 86% { transform: translateY(0) rotate(0); }
+  }
+
+  .etiqueta { display: inline-block; margin-top: 10px; padding: 4px 12px; border: 1.5px dashed #d6336c; border-radius: 8px; font-size: 12px; font-weight: 700; letter-spacing: .12em; color: #d6336c; }
+  h1 { margin: 12px 0; font-family: "Playfair Display", Georgia, serif; font-size: 27px; line-height: 1.3; color: #c2185b; }
+  p { font-size: 17px; line-height: 1.5; }
+  p + p { margin-top: 10px; }
+  .pequeno { font-size: 14px; color: #7a4a6d; }
+
+  /* Ficha de avaliação */
+  .ficha { margin-top: 16px; text-align: left; background: #fff5f9; border: 2px solid #fde0ea; border-radius: 16px; overflow: hidden; }
+  .ficha div { display: flex; gap: 10px; padding: 10px 14px; font-size: 15px; line-height: 1.4; }
+  .ficha div + div { border-top: 1px dashed #f3c4d8; }
+  .ficha b { flex: 0 0 82px; color: #c2185b; }
+
+  .botoes { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 24px; }
+  button {
+    border: 0; border-radius: 999px; padding: 14px 28px; font: inherit; font-size: 17px;
+    font-weight: 600; cursor: pointer; transition: transform .2s, box-shadow .2s;
+  }
+  button:not(:disabled):hover { box-shadow: 0 8px 20px rgba(232, 64, 122, .35); translate: 0 -2px; }
+  button:disabled { cursor: default; opacity: .5; }
+  .principal { background: linear-gradient(135deg, #ff5d8f, #d6336c); color: #fff; }
+  .nao { background: #eee; color: #555; }
+  .link { background: none; padding: 8px; font-size: 14px; font-weight: 400; color: #7a4a6d; text-decoration: underline; }
+  .link:not(:disabled):hover { box-shadow: none; }
+  .escondido { display: none !important; }
+  .opcoes { display: flex; flex-direction: column; gap: 10px; margin-top: 20px; }
+  .opcoes button { background: #fde4ee; color: #4a1942; border-radius: 16px; padding: 13px 18px; text-align: left; }
+  .opcoes button small { display: block; font-weight: 400; font-size: 14px; opacity: .75; }
+  .opcoes button.marcada { background: #e8407a; color: #fff; opacity: 1; }
+  textarea { display: block; width: 100%; margin-top: 12px; padding: 12px 14px; border: 2px solid #f3c4d8; border-radius: 16px; font: inherit; font-size: 16px; color: inherit; resize: vertical; min-height: 80px; }
+  textarea:focus { outline: none; border-color: #e8407a; }
+  .rotulo { margin-top: 22px; text-align: left; font-weight: 600; font-size: 15px; }
+  #reacao { margin-top: 18px; font-weight: 600; min-height: 1.5em; }
+  #envio { margin-top: 18px; font-size: 14px; color: #7a4a6d; }
+
+  /* Carregamento do resultado */
+  .barra { height: 16px; margin-top: 22px; background: #fde4ee; border-radius: 999px; overflow: hidden; }
+  .barra div { height: 100%; width: 0; background: linear-gradient(90deg, #ff5d8f, #c9a0ff); border-radius: 999px; transition: width .5s ease; }
+  #passo { margin-top: 14px; min-height: 3em; font-style: italic; }
+  .porcentagem { font-family: "Playfair Display", Georgia, serif; font-size: 64px; font-weight: 700; color: #d6336c; line-height: 1.1; }
+
+  /* Raspadinha */
+  .bilhete { position: relative; margin: 20px auto 0; width: 100%; max-width: 330px; height: 170px; border-radius: 18px; overflow: hidden;
+    background: repeating-linear-gradient(45deg, #fff5f9 0 14px, #ffe9f1 14px 28px); border: 3px dashed #e8407a;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 14px; user-select: none; }
+  .bilhete .premio { font-size: 22px; font-weight: 700; line-height: 1.35; color: #c2185b; }
+  .bilhete .premio span { display: block; font-size: 44px; }
+  .bilhete canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: grab; transition: opacity .5s; }
+  .bilhete canvas.sumiu { opacity: 0; pointer-events: none; }
+
+  .flutua, .rastro, .explosao { position: fixed; pointer-events: none; user-select: none; }
+  .flutua { bottom: -50px; opacity: .8; animation: subir linear forwards; }
+  @keyframes subir {
+    50% { transform: translate(30px, -60vh) rotate(15deg); }
+    to { transform: translate(-20px, -120vh) rotate(-15deg); opacity: 0; }
+  }
+  .rastro { z-index: 2; animation: sumir .9s ease-out forwards; }
+  @keyframes sumir { to { transform: translateY(-30px) scale(.3); opacity: 0; } }
+  .explosao { z-index: 2; left: 50vw; top: 50vh; animation: explodir 1.6s ease-out forwards; }
+  @keyframes explodir { to { transform: translate(var(--x), var(--y)) scale(1.4) rotate(300deg); opacity: 0; } }
+  #nao { position: relative; z-index: 3; transition: translate .25s ease-out; }
+  .card.tremer { animation: tremer .4s; }
+  @keyframes tremer { 25%, 75% { transform: translateX(-6px) rotate(-1deg); } 50% { transform: translateX(6px) rotate(1deg); } }
+  .lagrima, .chorao { position: fixed; z-index: 2; pointer-events: none; user-select: none; }
+  .lagrima { top: -60px; animation: cair 2s ease-in forwards; }
+  @keyframes cair { to { transform: translateY(115vh); } }
+  .chorao { bottom: 0; font-size: 90px; animation: espiar 1.6s ease forwards; }
+  @keyframes espiar { 0% { transform: translateY(110%); } 25%, 75% { transform: translateY(0) rotate(-8deg); } 50% { transform: translateY(0) rotate(8deg); } 100% { transform: translateY(110%); } }
+  #mudo { position: fixed; top: 12px; right: 12px; z-index: 4; padding: 10px 14px; background: #fff; }
+  @media (prefers-reduced-motion: reduce) {
+    *, body { animation: none !important; }
+    .flutua, .rastro, .explosao, .lagrima, .chorao { display: none; }
+  }
+</style>
+</head>
+<body>
+  <button id="mudo" aria-label="Ligar ou desligar o som">🔊</button>
+  <main class="card">
+
+    <!-- 1. Abertura: ficha de avaliação -->
+    <section id="inicio">
+      <div class="gala" aria-hidden="true"><span class="rosto">😏</span><span class="rosa">🌹</span></div>
+      <div><span class="etiqueta">FICHA DE AVALIAÇÃO</span></div>
+      <h1>Yasmin, sua avaliação física chegou</h1>
+      <div class="ficha">
+        <div><b>Aluna</b><span>Yasmin</span></div>
+        <div><b>Personal</b><span>Lucas (sem CREF, só boa vontade)</span></div>
+        <div><b>Objetivo</b><span>ganhar resistência para conversar fora do WhatsApp 📵</span></div>
+        <div><b>Duração</b><span>2 minutinhos, prometo respeitar a agenda</span></div>
+      </div>
+      <div class="botoes">
+        <button class="principal" id="comecar">Começar avaliação 💪</button>
+      </div>
+      <p class="pequeno" style="margin-top:16px">📨 Aviso do personal: o que você responder aqui chega até o Lucas.</p>
+    </section>
+
+    <!-- 2. Perguntas -->
+    <section id="quiz" class="escondido">
+      <div class="emoji"><span class="pulo" id="emojiQuiz">🤨</span></div>
+      <p id="contador" class="etiqueta"></p>
+      <h1 id="enunciado"></h1>
+      <div class="opcoes" id="opcoes"></div>
+      <p id="reacao"></p>
+      <div class="botoes">
+        <button class="principal escondido" id="proxima">Próxima ➡️</button>
+      </div>
+    </section>
+
+    <!-- 3. Carregamento + resultado -->
+    <section id="calculo" class="escondido">
+      <div class="emoji"><span class="pulo">🔮</span></div>
+      <h1>Calculando seu IMC</h1>
+      <p class="pequeno">(Índice de Match do Casal)</p>
+      <div class="barra"><div id="progresso"></div></div>
+      <p id="passo"></p>
+    </section>
+
+    <section id="resultado" class="escondido">
+      <div class="etiqueta">RESULTADO DA AVALIAÇÃO</div>
+      <p class="porcentagem" id="numero" style="margin-top:14px">0%</p>
+      <h1>de compatibilidade</h1>
+      <p>Os 3% restantes só dá pra medir pessoalmente, num café. ☕</p>
+      <div class="botoes">
+        <button class="principal" id="verRecomendacao">Ver recomendação do personal 📋</button>
+      </div>
+    </section>
+
+    <!-- 4. A pergunta -->
+    <section id="pergunta" class="escondido">
+      <div class="gala" aria-hidden="true"><span class="rosto" id="rostoPergunta">😏</span><span class="rosa">🌹</span></div>
+      <h1>Yasmin, bora fazer uma série juntos?</h1>
+      <p>Um encontro com boa conversa, risadas e pelo menos uma piada ruim. Sem WhatsApp no meio. 😄</p>
+      <div class="botoes">
+        <button class="principal" id="sim">Bora! 💪</button>
+        <button class="nao" id="nao">Não</button>
+      </div>
+    </section>
+
+    <!-- 5. Raspadinha -->
+    <section id="raspa" class="escondido">
+      <div class="emoji"><span class="pulo">🎟️</span></div>
+      <h1 id="tituloRaspa"></h1>
+      <p id="textoRaspa"></p>
+      <div class="bilhete">
+        <div class="premio" id="premio"></div>
+        <canvas id="tinta" aria-label="Área para raspar"></canvas>
+      </div>
+      <div class="botoes">
+        <button class="link" id="revelar">Não consigo raspar, revela pra mim</button>
+        <button class="principal escondido" id="depoisRaspa"></button>
+      </div>
+    </section>
+
+    <!-- 6. Resgate do prêmio -->
+    <section id="escolha" class="escondido">
+      <div class="emoji"><span class="pulo">🎁</span></div>
+      <h1>Como você quer resgatar o prêmio?</h1>
+      <div class="opcoes">
+        <button class="plano" data-plano="uma caminhada com açaí depois 🚶‍♀️">🚶‍♀️ Caminhada + açaí depois<small>cardio com recompensa</small></button>
+        <button class="plano" data-plano="um café rápido ☕">☕ Café rápido<small>1 horinha, respeitando a agenda</small></button>
+        <button class="plano" data-plano="um treino em dupla 💪">💪 Treino em dupla<small>pro personal provar que aguenta</small></button>
+        <button class="plano" data-plano="comer algo depois do treino 🍔">🍔 Comer algo depois do treino<small>reposição de proteína é sagrada</small></button>
+        <button class="plano" data-plano="outra">✍️ Outra ideia<small>a aluna tem uma sugestão</small></button>
+      </div>
+      <div id="caixaIdeia" class="escondido">
+        <textarea id="ideia" maxlength="300" placeholder="Qual a sua ideia?"></textarea>
+        <div class="botoes">
+          <button class="principal" id="confirmarIdeia" disabled>Essa é a minha ideia 💡</button>
+        </div>
+      </div>
+      <p class="pequeno" style="margin-top:18px">⏳ Validade do prêmio: até você responder o WhatsApp. Ou seja, para sempre 😂</p>
+    </section>
+
+    <section id="quando" class="escondido">
+      <div class="emoji"><span class="pulo">🗓️</span></div>
+      <h1>Quando a agenda tem uma brecha?</h1>
+      <div class="opcoes" id="dias">
+        <button data-dia="num dia de semana 🌙">🌙 Dia de semana, depois da correria</button>
+        <button data-dia="no fim de semana ☀️">☀️ Fim de semana</button>
+        <button data-dia="em data a combinar 🤫">🤫 Minha agenda é secreta, combinamos depois</button>
+      </div>
+      <p class="rotulo">Recado pro personal <small>(opcional)</small></p>
+      <textarea id="recado" maxlength="500" placeholder="Recado, horário, piada ruim de volta..."></textarea>
+      <div class="botoes">
+        <button class="principal" id="enviarResposta" disabled>Resgatar prêmio 🎁</button>
+      </div>
+    </section>
+
+    <!-- 7. Final -->
+    <section id="final" class="escondido">
+      <div class="emoji"><span class="pulo" id="emojiFinal">🏆</span></div>
+      <h1 id="tituloFinal"></h1>
+      <p id="textoFinal"></p>
+      <p id="textoExtra"></p>
+      <p id="envio"></p>
+    </section>
+  </main>
+
+<script>
+  // Google Formulários que recebe as respostas
+  const FORMULARIO = "https://docs.google.com/forms/d/e/1FAIpQLSfN047g2R5tJZU-ZAieUDSMkQKRMtR_eRHLMHqPRaYMqiQCnw/formResponse";
+  const CAMPO = "entry.2109312551";
+
+  const el = id => document.getElementById(id);
+  const TELAS = ["inicio", "quiz", "calculo", "resultado", "pergunta", "raspa", "escolha", "quando", "final"];
+  const FUGAS = 3; // quantas vezes o "Não" foge antes de se deixar clicar
+  let tentativas = 0;
+  const registro = [];
+  let plano = "";
+
+  function mostrar(id) {
+    TELAS.forEach(s => el(s).classList.toggle("escondido", s !== id));
+    scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  // ---------- Perguntas: cada opção tem o texto e a reação que aparece depois ----------
+  const perguntas = [
+    { emoji: "📱", texto: "Qual o seu nível de disponibilidade no WhatsApp?", opcoes: [
+      ["Iniciante: abro o app de vez em quando", "Respeitável. Pelo menos você abre 📱"],
+      ["Intermediário: respondo em até 48h", "Atleta de alto rendimento! 🏅"],
+      ["Avançado: visualizei em 2019", "Honestidade nível olímpico 😂 Anotado na ficha"]
+    ]},
+    { emoji: "🍕", texto: "Pizza: qual a sua relação com a borda?", opcoes: [
+      ["Borda recheada, sempre", "Bom gosto confirmado 🧀"],
+      ["A borda é o osso da pizza", "Polêmica! Mas o Lucas come as suas bordas. Problema resolvido 🤝"],
+      ["Pós-treino eu como até a caixa", "Fome de quem treinou perna detectada 😂"]
+    ]},
+    { emoji: "🎧", texto: "Chegou um áudio de 5 minutos. O que você faz?", opcoes: [
+      ["Ouço em 1x, com respeito", "Paciência de monge 🧘‍♀️"],
+      ["Ouço em 2x, sem tempo irmão", "Eficiência máxima ⏩"],
+      ["Leio a transcrição e olhe lá", "O Lucas vai mandar um de 10 minutos só pra testar 😈"]
+    ]},
+    { emoji: "🦵", texto: "E o dia de perna?", opcoes: [
+      ["Amo, é sagrado", "Respeito. O personal está com medo 😰"],
+      ["Esqueço sem querer... toda semana", "Esquecimento seletivo, igual com o WhatsApp 👀"],
+      ["Faço, mas reclamo a série inteira", "Esse é o jeito certo de treinar perna 😂"]
+    ]}
+  ];
+  let atual = 0;
+
+  function montarPergunta() {
+    const p = perguntas[atual];
+    el("emojiQuiz").textContent = p.emoji;
+    el("contador").textContent = "PERGUNTA " + (atual + 1) + " DE " + perguntas.length;
+    el("enunciado").textContent = p.texto;
+    el("reacao").textContent = "";
+    el("proxima").classList.add("escondido");
+    el("proxima").textContent = atual === perguntas.length - 1 ? "Ver meu resultado 📊" : "Próxima ➡️";
+    el("opcoes").replaceChildren(...p.opcoes.map(([opcao, reacao]) => {
+      const b = document.createElement("button");
+      b.textContent = opcao;
+      b.addEventListener("click", () => {
+        el("opcoes").querySelectorAll("button").forEach(x => x.disabled = true);
+        b.classList.add("marcada");
+        el("reacao").textContent = reacao;
+        el("proxima").classList.remove("escondido");
+        registro.push(p.texto + " → " + opcao);
+      });
+      return b;
+    }));
+  }
+
+  // ---------- Carregamento exagerado do resultado ----------
+  const passos = [
+    "Analisando as respostas... 🧐",
+    "Consultando os astros... ✨",
+    "Perguntando pra mãe do Lucas... 📞",
+    "Recalculando porque deu bom demais... 🤯",
+    "Pronto!"
+  ];
+  function calcular() {
+    mostrar("calculo");
+    passos.forEach((texto, i) => setTimeout(() => {
+      el("passo").textContent = texto;
+      el("progresso").style.width = ((i + 1) / passos.length * 100) + "%";
+      som.clique();
+    }, i * 1000));
+    setTimeout(() => {
+      mostrar("resultado");
+      let n = 0;
+      const contar = setInterval(() => {
+        n += 3;
+        if (n >= 97) { n = 97; clearInterval(contar); som.festa(); explosao(20); }
+        el("numero").textContent = n + "%";
+      }, 30);
+    }, passos.length * 1000 + 300);
+  }
+
+  // ---------- Envio das respostas para o Google Formulários ----------
+  let enviado = false;
+  function enviar(linhas) {
+    if (enviado) return;
+    enviado = true;
+    const texto = [...registro, ...linhas].join("\n");
+    el("envio").textContent = "Enviando para o personal...";
+    // Com "no-cors" o navegador não informa se o Google aceitou; por isso a mensagem não promete demais.
+    fetch(FORMULARIO, { method: "POST", mode: "no-cors", body: new URLSearchParams({ [CAMPO]: texto }) })
+      .then(() => el("envio").textContent = "📨 Respostas enviadas ao Lucas. (Na dúvida, um print também vale 😉)")
+      .catch(() => el("envio").textContent = "A internet pulou o treino 😅 Manda um print pro Lucas?");
+  }
+
+  el("comecar").addEventListener("click", () => { montarPergunta(); mostrar("quiz"); });
+  el("proxima").addEventListener("click", () => {
+    atual++;
+    if (atual < perguntas.length) montarPergunta();
+    else calcular();
+  });
+  el("verRecomendacao").addEventListener("click", () => mostrar("pergunta"));
+
+  // ---------- O "Não" foge algumas vezes e depois aceita ----------
+  let deslocamento = { x: 0, y: 0 };
+
+  function fugir() {
+    tentativas++;
+    const botao = el("nao");
+    const atualRect = botao.getBoundingClientRect();
+    const sim = el("sim").getBoundingClientRect();
+    let x, y;
+    // Sorteia um lugar dentro da tela que não cubra o "Bora!"
+    for (let i = 0; i < 30; i++) {
+      x = 10 + Math.random() * Math.max(0, innerWidth - atualRect.width - 20);
+      y = 10 + Math.random() * Math.max(0, innerHeight - atualRect.height - 20);
+      const cobre = x < sim.right + 20 && x + atualRect.width > sim.left - 20 &&
+                    y < sim.bottom + 20 && y + atualRect.height > sim.top - 20;
+      if (!cobre) break;
+    }
+    deslocamento = { x: deslocamento.x + x - atualRect.left, y: deslocamento.y + y - atualRect.top };
+    botao.textContent = ["Sem desistir no meio da série! 🏋️", "Só mais uma repetição!", "Descanso negado 😂"][tentativas - 1];
+    botao.style.translate = deslocamento.x + "px " + deslocamento.y + "px";
+    el("sim").style.transform = "scale(" + (1 + tentativas * 0.08) + ")";
+    som.fuga();
+    chorar();
+  }
+
+  function limparDrama() {
+    document.querySelectorAll(".lagrima, .chorao").forEach(x => x.remove());
+  }
+
+  function chorar() {
+    el("rostoPergunta").textContent = ["😳", "🥺", "😭"][tentativas - 1];
+    const cartao = document.querySelector(".card");
+    cartao.classList.remove("tremer");
+    void cartao.offsetWidth; // reinicia a animação
+    cartao.classList.add("tremer");
+    for (let i = 0; i < tentativas * 3; i++) {
+      const gota = criar("lagrima", 3500);
+      gota.textContent = ["💧", "😢", "💧", "💔"][i % 4];
+      gota.style.left = Math.random() * 95 + "vw";
+      gota.style.fontSize = 18 + Math.random() * 18 + "px";
+      gota.style.animationDelay = Math.random() * 1.2 + "s";
+    }
+    const chorao = criar("chorao", 1700);
+    chorao.textContent = ["😢", "🥹", "😭"][tentativas - 1];
+    chorao.style.left = (tentativas % 2 ? 4 : 65) + "vw";
+  }
+
+  el("nao").addEventListener("pointerenter", evento => {
+    if (evento.pointerType === "mouse" && tentativas < FUGAS) fugir();
+  });
+
+  el("nao").addEventListener("click", () => {
+    if (tentativas < FUGAS) return fugir();
+    limparDrama();
+    el("emojiFinal").textContent = "😅";
+    el("tituloFinal").textContent = "Treino cancelado!";
+    el("textoFinal").textContent = "O personal vai sobreviver... eu acho. Valeu por jogar, Yasmin! Espero que pelo menos tenha rido. Ass.: Lucas";
+    el("textoExtra").textContent = "";
+    mostrar("final");
+    som.choro();
+    enviar(["Bora fazer uma série juntos? Não"]);
+  });
+
+  el("sim").addEventListener("click", () => {
+    limparDrama();
+    explosao(35);
+    som.festa();
+    iniciarRaspadinha(1);
+  });
+
+  // ---------- Raspadinha ----------
+  let rodada = 1;
+  let revelada = false;
+  const canvas = el("tinta");
+  const ctx = canvas.getContext("2d", { willReadFrequently: true });
+
+  function iniciarRaspadinha(n) {
+    rodada = n;
+    revelada = false;
+    if (n === 1) {
+      el("tituloRaspa").textContent = "Parabéns por concluir a avaliação!";
+      el("textoRaspa").textContent = "Você ganhou uma raspadinha. Passe o dedo para raspar 👇";
+      el("premio").innerHTML = "<span>😅</span>Não foi dessa vez!";
+      el("depoisRaspa").textContent = "Tentar de novo 🔁";
+    } else {
+      el("tituloRaspa").textContent = "Última chance!";
+      el("textoRaspa").textContent = "O personal acredita em você. Raspa aí 👇";
+      el("premio").innerHTML = "<span>🎉</span>PRÊMIO MÁXIMO:<br>1 encontro com o Lucas";
+      el("depoisRaspa").textContent = "Resgatar prêmio 🎁";
+    }
+    el("depoisRaspa").classList.add("escondido");
+    el("revelar").classList.remove("escondido");
+    mostrar("raspa");
+    requestAnimationFrame(pintarTinta);
+  }
+
+  function pintarTinta() {
+    const r = canvas.getBoundingClientRect();
+    const escala = devicePixelRatio || 1;
+    canvas.width = r.width * escala;
+    canvas.height = r.height * escala;
+    ctx.setTransform(escala, 0, 0, escala, 0, 0);
+    ctx.globalCompositeOperation = "source-over";
+    const grad = ctx.createLinearGradient(0, 0, r.width, r.height);
+    grad.addColorStop(0, "#c9c9d4"); grad.addColorStop(.5, "#eeeef4"); grad.addColorStop(1, "#b4b4c2");
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, r.width, r.height);
+    ctx.fillStyle = "#7a7a8c";
+    ctx.font = "600 20px 'Segoe UI', sans-serif";
+    ctx.textAlign = "center";
+    ctx.fillText("✨ RASPE AQUI ✨", r.width / 2, r.height / 2 + 7);
+    canvas.classList.remove("sumiu");
+  }
+
+  let raspando = false;
+  let ultimo = null;
+  function raspar(evento) {
+    if (!raspando || revelada) return;
+    const r = canvas.getBoundingClientRect();
+    const ponto = { x: evento.clientX - r.left, y: evento.clientY - r.top };
+    ctx.globalCompositeOperation = "destination-out";
+    ctx.lineCap = "round";
+    ctx.lineWidth = 42;
+    ctx.beginPath();
+    ctx.moveTo((ultimo || ponto).x, (ultimo || ponto).y);
+    ctx.lineTo(ponto.x + 0.1, ponto.y);
+    ctx.stroke();
+    ultimo = ponto;
+  }
+  canvas.addEventListener("pointerdown", e => { raspando = true; ultimo = null; canvas.setPointerCapture(e.pointerId); raspar(e); });
+  canvas.addEventListener("pointermove", raspar);
+  ["pointerup", "pointercancel"].forEach(t => canvas.addEventListener(t, () => { raspando = false; conferir(); }));
+
+  // Quando ela raspou boa parte, revela o resto sozinho
+  function conferir() {
+    if (revelada) return;
+    const dados = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+    let limpos = 0, total = 0;
+    for (let i = 3; i < dados.length; i += 4 * 40) { total++; if (dados[i] === 0) limpos++; }
+    if (limpos / total > 0.45) revelar();
+  }
+
+  function revelar() {
+    if (revelada) return;
+    revelada = true;
+    canvas.classList.add("sumiu");
+    el("revelar").classList.add("escondido");
+    el("depoisRaspa").classList.remove("escondido");
+    if (rodada === 1) som.choro();
+    else { som.festa(); explosao(45); }
+  }
+  el("revelar").addEventListener("click", revelar);
+  el("depoisRaspa").addEventListener("click", () => {
+    som.clique();
+    if (rodada === 1) iniciarRaspadinha(2);
+    else mostrar("escolha");
+  });
+
+  // ---------- Resgate: programa, dia e recado ----------
+  document.querySelectorAll(".plano").forEach(botao => {
+    botao.addEventListener("click", () => {
+      som.clique();
+      if (botao.dataset.plano === "outra") {
+        el("caixaIdeia").classList.remove("escondido");
+        el("ideia").focus();
+        return;
+      }
+      plano = botao.dataset.plano;
+      mostrar("quando");
+    });
+  });
+  el("ideia").addEventListener("input", () => el("confirmarIdeia").disabled = !el("ideia").value.trim());
+  el("confirmarIdeia").addEventListener("click", () => {
+    plano = "a ideia da Yasmin: " + el("ideia").value.trim();
+    som.clique();
+    mostrar("quando");
+  });
+
+  let dia = "";
+  el("dias").querySelectorAll("button").forEach(botao => {
+    botao.addEventListener("click", () => {
+      som.clique();
+      el("dias").querySelectorAll("button").forEach(x => x.classList.toggle("marcada", x === botao));
+      dia = botao.dataset.dia;
+      el("enviarResposta").disabled = false;
+    });
+  });
+
+  el("enviarResposta").addEventListener("click", () => {
+    const recado = el("recado").value.trim();
+    el("emojiFinal").textContent = "🏆";
+    el("tituloFinal").textContent = "Prêmio resgatado!";
+    el("textoFinal").textContent = "O personal entra em contato pra marcar " + plano + ", " + dia + ". Dessa vez, pessoalmente. 😄";
+    el("textoExtra").textContent = "E, cá entre nós, ele está curioso pra te conhecer melhor. 😌🌹";
+    mostrar("final");
+    explosao(35);
+    som.festa();
+    setInterval(coracaoFlutuante, 600);
+    enviar([
+      "Bora fazer uma série juntos? Bora!",
+      "Programa: " + plano,
+      "Quando: " + dia,
+      "Recado: " + (recado || "(sem recado)")
+    ]);
+  });
+
+  // ---------- Efeitos sonoros (criados pelo próprio navegador) ----------
+  let audio = null;
+  let mudo = false;
+
+  // Os navegadores só liberam o som depois de um toque ou clique.
+  function ligarAudio() {
+    const Contexto = window.AudioContext || window.webkitAudioContext;
+    if (!Contexto) return;
+    if (!audio) audio = new Contexto();
+    if (audio.state === "suspended") audio.resume();
+  }
+  document.addEventListener("click", ligarAudio, true);
+  document.addEventListener("touchend", ligarAudio, true);
+
+  function nota(inicio, fim, atraso, duracao, tipo = "sine", volume = 0.2) {
+    if (!audio || mudo) return;
+    const t = audio.currentTime + atraso;
+    const osc = audio.createOscillator();
+    const ganho = audio.createGain();
+    osc.type = tipo;
+    osc.frequency.setValueAtTime(inicio, t);
+    osc.frequency.exponentialRampToValueAtTime(fim, t + duracao);
+    ganho.gain.setValueAtTime(volume, t);
+    ganho.gain.exponentialRampToValueAtTime(0.001, t + duracao);
+    osc.connect(ganho).connect(audio.destination);
+    osc.start(t);
+    osc.stop(t + duracao);
+  }
+
+  const som = {
+    clique: () => nota(600, 900, 0, 0.1),
+    // Apito subindo e descendo: o botão fugindo
+    fuga: () => { nota(300, 1400, 0, 0.18, "triangle"); nota(1400, 500, 0.18, 0.15, "triangle"); },
+    // "Uó uó uóóó"
+    choro: () => {
+      nota(392, 360, 0.1, 0.25, "sawtooth", 0.08);
+      nota(370, 335, 0.37, 0.25, "sawtooth", 0.08);
+      nota(349, 250, 0.65, 0.6, "sawtooth", 0.08);
+    },
+    // Comemoração
+    festa: () => [523, 659, 784, 1047].forEach((f, i) => nota(f, f, i * 0.12, 0.35, "triangle"))
+  };
+
+  el("mudo").addEventListener("click", () => {
+    mudo = !mudo;
+    el("mudo").textContent = mudo ? "🔇" : "🔊";
+  });
+  ["comecar", "proxima", "verRecomendacao"].forEach(id => el(id).addEventListener("click", som.clique));
+  el("opcoes").addEventListener("click", som.clique);
+
+  // ---------- Efeitos românticos (em dose de primeiro encontro) ----------
+  const CORACOES = ["💖", "💕", "🌹", "✨", "🌸", "💗"];
+  const sortear = () => CORACOES[Math.floor(Math.random() * CORACOES.length)];
+
+  function criar(classe, vida) {
+    const c = document.createElement("span");
+    c.className = classe;
+    c.textContent = sortear();
+    c.setAttribute("aria-hidden", "true");
+    document.body.appendChild(c);
+    setTimeout(() => c.remove(), vida);
+    return c;
+  }
+
+  function coracaoFlutuante() {
+    if (document.hidden) return;
+    const duracao = 7 + Math.random() * 5;
+    const c = criar("flutua", duracao * 1000);
+    c.style.left = Math.random() * 95 + "vw";
+    c.style.fontSize = 14 + Math.random() * 22 + "px";
+    c.style.animationDuration = duracao + "s";
+  }
+
+  function explosao(quantidade) {
+    for (let i = 0; i < quantidade; i++) {
+      const c = criar("explosao", 2200);
+      const angulo = Math.random() * Math.PI * 2;
+      const distancia = 15 + Math.random() * 50;
+      c.style.setProperty("--x", Math.cos(angulo) * distancia + "vmax");
+      c.style.setProperty("--y", Math.sin(angulo) * distancia + "vmax");
+      c.style.fontSize = 18 + Math.random() * 20 + "px";
+      c.style.animationDelay = Math.random() * 0.3 + "s";
+    }
+  }
+
+  let ultimoRastro = 0;
+  function rastro(evento) {
+    if (evento.target === canvas) return; // não atrapalhar a raspadinha
+    if (Date.now() - ultimoRastro < 150) return;
+    ultimoRastro = Date.now();
+    const c = criar("rastro", 900);
+    c.style.left = evento.clientX - 10 + "px";
+    c.style.top = evento.clientY - 10 + "px";
+  }
+  document.addEventListener("pointermove", rastro);
+  document.addEventListener("pointerdown", rastro);
+
+  setInterval(coracaoFlutuante, 1000);
+  for (let i = 0; i < 3; i++) coracaoFlutuante();
+</script>
+</body>
+</html>
