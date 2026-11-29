@@ -4,6 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sua avaliação física chegou 💪</title>
+<meta name="description" content="Aluna: Yasmin. Objetivo: conversar fora do WhatsApp. Leva 2 minutinhos 😏🌹">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://lucasszopoi.github.io/Avaliacao/">
+<meta property="og:title" content="Sua avaliação física chegou 💪">
+<meta property="og:description" content="Aluna: Yasmin. Objetivo: conversar fora do WhatsApp. Leva 2 minutinhos 😏🌹">
+<meta property="og:image" content="https://lucasszopoi.github.io/Avaliacao/previa.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&display=swap">
@@ -194,10 +203,10 @@
       <div class="emoji"><span class="pulo">🎁</span></div>
       <h1>Como você quer resgatar o prêmio?</h1>
       <div class="opcoes">
-        <button class="plano" data-plano="uma caminhada com açaí depois 🚶‍♀️">🚶‍♀️ Caminhada + açaí depois<small>cardio com recompensa</small></button>
-        <button class="plano" data-plano="um café rápido ☕">☕ Café rápido<small>1 horinha, respeitando a agenda</small></button>
-        <button class="plano" data-plano="um treino em dupla 💪">💪 Treino em dupla<small>pro personal provar que aguenta</small></button>
-        <button class="plano" data-plano="comer algo depois do treino 🍔">🍔 Comer algo depois do treino<small>reposição de proteína é sagrada</small></button>
+        <button class="plano" data-plano="treinar juntos 🏋️">🏋️ Treino em dupla<small>pro personal provar que aguenta</small></button>
+        <button class="plano" data-plano="ver um filme 🎬">🎬 Cinema<small>o personal deixa você escolher o filme</small></button>
+        <button class="plano" data-plano="jantar juntos 🍽️">🍽️ Jantar<small>reposição de energia é sagrada</small></button>
+        <button class="plano" data-plano="pegar a estrada e ir pra algum canto 🚗">🚗 Pegar a estrada e ir pra algum canto<small>destino surpresa, playlist por sua conta</small></button>
         <button class="plano" data-plano="outra">✍️ Outra ideia<small>a aluna tem uma sugestão</small></button>
       </div>
       <div id="caixaIdeia" class="escondido">
@@ -537,7 +546,7 @@
     const recado = el("recado").value.trim();
     el("emojiFinal").textContent = "🏆";
     el("tituloFinal").textContent = "Prêmio resgatado!";
-    el("textoFinal").textContent = "O personal entra em contato pra marcar " + plano + ", " + dia + ". Dessa vez, pessoalmente. 😄";
+    el("textoFinal").textContent = "Programa escolhido: " + plano + ", " + dia + ". O personal entra em contato pra marcar, dessa vez pessoalmente. 😄";
     el("textoExtra").textContent = "E, cá entre nós, ele está curioso pra te conhecer melhor. 😌🌹";
     mostrar("final");
     explosao(35);
